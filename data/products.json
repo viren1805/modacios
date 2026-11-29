@@ -1,0 +1,42 @@
+[
+  {
+    "id": "jupiter-toga",
+    "name": "THE JUPITER TOGA",
+    "material": "Ivory linen",
+    "price": 148,
+    "color": "#c6b487",
+    "imageUrl": "",
+    "description": "A generous ivory linen toga, cut to drape cleanly across the shoulder and move with ease through the day.",
+    "about": "Inspired by Jupiter, this piece pairs the clarity of natural linen with the bold, ceremonial silhouette of classical Rome. The fabric softens beautifully with wear."
+  },
+  {
+    "id": "juno-stola",
+    "name": "THE JUNO STOLA",
+    "material": "Madder red",
+    "price": 212,
+    "color": "#a94e43",
+    "imageUrl": "",
+    "description": "A richly colored stola in warm madder red, designed with a fluid line and a quietly dramatic finish.",
+    "about": "Named for Juno, the stola is a study in grace and presence. Its saturated red recalls historic botanical dyes and brings depth to a timeless shape."
+  },
+  {
+    "id": "minerva-palla",
+    "name": "THE MINERVA PALLA",
+    "material": "Owl-grey wool",
+    "price": 186,
+    "color": "#73878d",
+    "imageUrl": "",
+    "description": "A soft owl-grey wool palla made for generous layering, with a substantial hand and an easy, enveloping drape.",
+    "about": "Minerva's palla celebrates considered craft. The cool grey wool is selected for warmth and texture, creating a versatile layer that feels as composed as it looks."
+  },
+  {
+    "id": "67e0bf7e-23e0-4ff5-ae1e-a2f78c503f23",
+    "name": "wjfhj",
+    "material": "fhj",
+    "description": "uHFEU",
+    "about": "UHF",
+    "price": 313,
+    "color": "#c6b487",
+    "imageUrl": ""
+  }
+]

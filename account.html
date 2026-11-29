@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1b130f">
+    <title>Customer account | Modacios</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/storefront.css">
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0"
+      defer
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="js/supabase-config.js" defer></script>
+    <script src="js/customer-auth.js" defer></script>
+  </head>
+  <body class="account-page">
+    <div class="account-rome-scene" id="account-rome-scene" aria-hidden="true">
+      <svg class="account-rome-art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="account-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#11172b"/>
+            <stop offset=".58" stop-color="#35445a"/>
+            <stop offset="1" stop-color="#bf7650"/>
+          </linearGradient>
+          <linearGradient id="account-water" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#425365"/>
+            <stop offset=".5" stop-color="#263443"/>
+            <stop offset="1" stop-color="#17232f"/>
+          </linearGradient>
+          <linearGradient id="account-sail" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b55b45"/>
+            <stop offset="1" stop-color="#713b3a"/>
+          </linearGradient>
+          <radialGradient id="account-moon-glow">
+            <stop offset="0" stop-color="#f0d7a1" stop-opacity=".38"/>
+            <stop offset="1" stop-color="#f0d7a1" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#account-sky)"/>
+        <circle cx="1190" cy="340" r="240" fill="url(#account-moon-glow)"/>
+        <path d="M1210 213a94 94 0 1 0 81 154 79 79 0 0 1-81-154Z" fill="#f1ddb3" opacity=".78"/>
+        <g class="account-stars" fill="#f3ddb0">
+          <circle class="account-star" cx="230" cy="170" r="3"/>
+          <circle class="account-star" cx="410" cy="270" r="2"/>
+          <circle class="account-star" cx="590" cy="125" r="3"/>
+          <circle class="account-star" cx="760" cy="215" r="2"/>
+          <circle class="account-star" cx="980" cy="145" r="2.5"/>
+          <circle class="account-star" cx="1435" cy="185" r="3"/>
+          <circle class="account-star" cx="1380" cy="350" r="2"/>
+        </g>
+        <path d="M0 526 170 470l132 33 125-82 140 76 138-45 128 53 130-74 160 71 121-44 156 51v136H0Z" fill="#28313c"/>
+        <g class="account-port" fill="#282d35">
+          <path d="M0 490h112v-92h20v92h104v-72h20v72h110v-116h25v116h90v-67h24v67h90v-96h28v96h140v70H0Z"/>
+          <path d="M96 398h53l-9-24h-35zm358-91h54v183h-54zm-7-19h68v20h-68zm10-15h49v16h-49z"/>
+          <path d="m435 288 37-52 37 52Z" fill="#c5955b"/>
+        </g>
+        <path d="M0 540h1600v460H0Z" fill="url(#account-water)"/>
+        <path d="M0 548c260 20 430 13 650 0s430-19 950 4" fill="none" stroke="#d7a96d" stroke-opacity=".35" stroke-width="3"/>
+        <path d="M1070 545c55 104 83 190 96 455h-290c85-257 141-380 194-455Z" fill="#d7a96d" opacity=".08"/>
+        <g class="account-ship">
+          <path d="M390 642c157 34 658 38 858-4l-89 105c-210 56-496 50-677-4Z" fill="#211e24"/>
+          <path d="M408 639c189 34 594 34 812 0l-30 30c-192 33-572 33-755 0Z" fill="#86503e"/>
+          <path d="M390 642c-47-19-78-47-103-85 67 25 105 39 150 53Zm858-4c48-16 82-43 112-80-73 21-111 34-154 47Z" fill="#29232a"/>
+          <path d="M810 300v347" stroke="#33272a" stroke-width="15"/>
+          <path d="M554 372h512" stroke="#39282a" stroke-width="14" stroke-linecap="round"/>
+          <path d="M565 380c80-10 158-8 237-3v169c-95-24-173-25-233-13Z" fill="url(#account-sail)" stroke="#d0a76e" stroke-width="5"/>
+          <path d="M816 377c89-5 165 3 247 22l-35 133c-74-15-143-17-212 4Z" fill="url(#account-sail)" stroke="#d0a76e" stroke-width="5"/>
+          <path d="M810 378v168m-205-133 189 16m-188 144 194 24m25-220 195 28m-195 194 172-26" fill="none" stroke="#e1bd83" stroke-opacity=".42" stroke-width="3"/>
+          <path d="M810 302v-42l42 19-42 23Z" fill="#c49a62"/>
+          <path d="M484 624h675" stroke="#d4ae77" stroke-opacity=".65" stroke-width="7"/>
+          <g fill="#e2b96e">
+            <circle class="account-lantern" cx="552" cy="612" r="7"/>
+            <circle class="account-lantern account-lantern-late" cx="1088" cy="612" r="7"/>
+          </g>
+        </g>
+        <g class="account-water-ripples" fill="none" stroke="#d5c6a4" stroke-linecap="round">
+          <path d="M55 660h260m180 24h205m405-16h340M120 748h375m246 15h185m220-29h330M-30 842h230m248-12h285m250 22h330m-950 84h260m340-35h190m120-12h220" stroke-width="3" stroke-dasharray="54 38"/>
+          <path d="M140 710h180m322 26h240m228 41h360M-20 790h265m255 41h210m490 15h190" stroke-width="2" stroke-dasharray="32 44" opacity=".65"/>
+        </g>
+      </svg>
+      <div class="account-rome-shade"></div>
+    </div>
+
+    <header class="account-header">
+      <a class="checkout-brand" href="modacious.html">MODACIOS</a>
+      <nav aria-label="Account navigation">
+        <a class="account-nav-link" href="modacious.html#collection">Shop the collection</a>
+      </nav>
+    </header>
+
+    <main class="account-shell">
+      <p class="eyebrow">ROMA · THE IMPERIAL COLLECTION</p>
+      <h1 class="account-title">YOUR ACCOUNT</h1>
+      <p class="account-intro">Create an account or sign in to Modacios.</p>
+
+      <section class="account-card" aria-label="Customer account access">
+        <p class="account-status" id="account-status" role="status" aria-live="polite">
+          Connecting to the account service…
+        </p>
+
+        <div id="account-forms">
+          <div class="account-tabs" aria-label="Choose account action">
+            <button
+              class="account-tab"
+              id="signin-tab"
+              type="button"
+              aria-pressed="true"
+            >SIGN IN</button>
+            <button
+              class="account-tab"
+              id="signup-tab"
+              type="button"
+              aria-pressed="false"
+            >CREATE ACCOUNT</button>
+          </div>
+
+          <form class="account-form" id="signin-form">
+            <label for="signin-email">Email address</label>
+            <input
+              id="signin-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required
+            >
+            <label for="signin-password">Password</label>
+            <input
+              id="signin-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              minlength="8"
+              maxlength="128"
+              required
+            >
+            <button class="account-submit" type="submit">SIGN IN</button>
+            <button class="account-text-button" id="forgot-password" type="button">
+              Forgot password?
+            </button>
+          </form>
+
+          <form class="account-form" id="signup-form" hidden>
+            <label for="signup-email">Email address</label>
+            <input
+              id="signup-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required
+            >
+            <label for="signup-password">Password <span>(at least 8 characters)</span></label>
+            <input
+              id="signup-password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="128"
+              required
+            >
+            <label for="signup-password-confirm">Confirm password</label>
+            <input
+              id="signup-password-confirm"
+              name="passwordConfirm"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="128"
+              required
+            >
+            <button class="account-submit" type="submit">CREATE ACCOUNT</button>
+          </form>
+        </div>
+
+        <section class="account-signed-in" id="signed-in-panel" hidden>
+          <h2>Welcome to the forum</h2>
+          <p>You are signed in as</p>
+          <p class="account-email" id="signed-in-email"></p>
+          <button class="account-signout" id="signout-button" type="button">SIGN OUT</button>
+        </section>
+
+        <section class="account-form" id="recovery-panel" hidden>
+          <h2>Choose a new password</h2>
+          <form id="recovery-form">
+            <label for="recovery-password">New password</label>
+            <input
+              id="recovery-password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="128"
+              required
+            >
+            <label for="recovery-password-confirm">Confirm new password</label>
+            <input
+              id="recovery-password-confirm"
+              name="passwordConfirm"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="128"
+              required
+            >
+            <button class="account-submit" type="submit">SAVE NEW PASSWORD</button>
+          </form>
+        </section>
+
+        <p class="account-note">
+          Shopping is available without an account. Orders and payments are not available yet.
+          A live launch needs an HTTPS domain and configured Supabase email settings.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

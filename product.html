@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1b130f">
+    <title>Piece details | Modacios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/storefront.css">
+    <script src="js/product-store.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/product-detail.js" defer></script>
+  </head>
+  <body class="product-page">
+    <nav class="detail-nav" aria-label="Product navigation">
+      <a class="detail-brand" href="modacious.html">MODACIOS</a>
+      <a class="account-nav-link" href="account.html">Customer account</a>
+      <a class="detail-back" href="modacious.html#collection">Back to collection</a>
+    </nav>
+    <main class="product-detail">
+      <div class="detail-layout" id="product-detail" hidden>
+        <div class="detail-art" id="detail-art"></div>
+        <article class="detail-copy">
+          <p class="eyebrow">A PIECE FROM THE COLLECTION</p>
+          <h1 id="detail-name"></h1>
+          <p class="detail-material" id="detail-material"></p>
+          <p class="detail-price" id="detail-price"></p>
+          <button class="cart-add-button detail-cart-button" id="detail-add-to-cart" type="button">ADD TO CART</button>
+          <p class="detail-description" id="detail-description"></p>
+          <section class="detail-about" aria-labelledby="about-heading">
+            <h2 id="about-heading">About this piece</h2>
+            <p id="detail-about"></p>
+          </section>
+        </article>
+      </div>
+      <section class="detail-recommendations" id="recommendations" aria-labelledby="recommendations-heading" hidden>
+        <h2 id="recommendations-heading">You may also like</h2>
+        <div class="grid" id="recommendation-grid"></div>
+      </section>
+      <p class="detail-message" id="detail-message" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

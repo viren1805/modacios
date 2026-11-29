@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1b130f">
+    <title>Product admin | Modacios</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/admin.css">
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0"
+      defer
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="js/supabase-config.js" defer></script>
+    <script src="js/product-store.js" defer></script>
+    <script src="js/admin.js" defer></script>
+  </head>
+  <body>
+    <header class="admin-header">
+      <a class="brand" href="modacious.html">MODACIOS <span>ADMIN</span></a>
+      <button class="store-link logout-button" id="logout-button" type="button" hidden>Sign out</button>
+      <a class="store-link" href="modacious.html">View storefront</a>
+    </header>
+
+    <main class="admin-main">
+      <section class="auth-panel" id="admin-auth" aria-labelledby="admin-auth-heading">
+        <div class="auth-card">
+          <p class="eyebrow">THE MERCHANT'S LEDGER</p>
+          <h1 id="admin-auth-heading">Admin sign in</h1>
+          <p>Sign in with an authorized account to manage the storefront collection.</p>
+          <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
+          <form id="admin-login-form">
+            <label id="admin-email-label" for="admin-email">Email address</label>
+            <input
+              id="admin-email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              maxlength="254"
+              required
+            >
+            <label id="admin-password-label" for="admin-password">Password</label>
+            <input
+              id="admin-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              minlength="8"
+              maxlength="128"
+              required
+            >
+            <button class="primary-button" id="login-button" type="submit">Sign in</button>
+          </form>
+        </div>
+      </section>
+
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">THE MERCHANT'S LEDGER</p>
+          <h1>Product collection</h1>
+          <p class="intro">Add, edit, and remove pieces from the storefront collection.</p>
+        </div>
+        <div class="product-count" aria-live="polite">
+          <span id="product-count">0</span>
+          <span>products</span>
+        </div>
+      </div>
+
+      <aside class="demo-notice" role="note">
+        <strong>Admin access is restricted.</strong>
+        Only an authorized Supabase account can change the shared product collection.
+      </aside>
+
+      <p class="status-message" id="admin-status" role="status" aria-live="polite"></p>
+
+      <div class="admin-columns">
+        <section class="panel product-panel" aria-labelledby="products-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">INVENTORY</p>
+              <h2 id="products-heading">Current pieces</h2>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Price</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="product-list"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="empty-state" hidden>
+            No products yet. Add the first piece using the form.
+          </p>
+        </section>
+
+        <section class="panel form-panel" aria-labelledby="form-heading">
+          <p class="eyebrow" id="form-eyebrow">COLLECTION DETAILS</p>
+          <h2 id="form-heading">Add a piece</h2>
+
+          <form id="product-form">
+            <label for="product-name">Product name</label>
+            <input id="product-name" name="name" type="text" maxlength="80" required>
+
+            <label for="product-material">Material or color description</label>
+            <input
+              id="product-material"
+              name="material"
+              type="text"
+              maxlength="80"
+              placeholder="e.g. Ivory linen"
+              required
+            >
+
+            <label for="product-description">Short description</label>
+            <textarea
+              id="product-description"
+              name="description"
+              rows="4"
+              maxlength="600"
+              placeholder="Describe the piece, its fit, and what makes it distinctive."
+              required
+            ></textarea>
+
+            <label for="product-about">About this piece</label>
+            <textarea
+              id="product-about"
+              name="about"
+              rows="6"
+              maxlength="1600"
+              placeholder="Share its inspiration, materials, and craftsmanship."
+              required
+            ></textarea>
+
+            <label for="product-price">Price (INR)</label>
+            <input
+              id="product-price"
+              name="price"
+              type="number"
+              min="0.01"
+              step="0.01"
+              inputmode="decimal"
+              required
+            >
+
+            <label for="product-color">Fallback color</label>
+            <input id="product-color" name="color" type="color" value="#c6b487" required>
+            <p class="field-help">Used as the product artwork when no image is provided.</p>
+
+            <label for="product-image">Image URL <span>(optional)</span></label>
+            <input
+              id="product-image"
+              name="imageUrl"
+              type="url"
+              inputmode="url"
+              placeholder="https://example.com/garment.jpg"
+            >
+
+            <div class="form-actions">
+              <button class="primary-button" id="save-button" type="submit">Add product</button>
+              <button class="secondary-button" id="cancel-button" type="button" hidden>
+                Cancel edit
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

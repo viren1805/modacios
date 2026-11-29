@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1b130f">
+    <title>Checkout preview | Modacios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/storefront.css">
+    <script src="js/cart.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+  </head>
+  <body class="checkout-page">
+    <main class="checkout-shell">
+      <header class="checkout-header">
+        <a class="checkout-brand" href="modacious.html">MODACIOS</a>
+        <p>ROMA · THE IMPERIAL COLLECTION</p>
+        <a class="account-nav-link" href="account.html">Customer account</a>
+      </header>
+
+      <p class="checkout-message" id="checkout-message" role="status" aria-live="polite"></p>
+
+      <div class="checkout-layout" id="checkout-layout" hidden>
+        <section class="checkout-details" aria-labelledby="checkout-title">
+          <p class="checkout-kicker">A FINAL PAUSE BEFORE THE FORUM</p>
+          <h1 id="checkout-title">Your order</h1>
+          <p class="checkout-intro">Review your chosen pieces and delivery details.</p>
+          <p class="checkout-preview" id="checkout-preview">
+            Checkout preview only. Nothing is submitted or saved, and payment is not available yet.
+          </p>
+
+          <section class="checkout-step" aria-labelledby="contact-heading">
+            <h2 id="contact-heading"><span>I</span> CONTACT</h2>
+            <div class="checkout-fields">
+              <label>Full name<input type="text" placeholder="Available soon" disabled></label>
+              <label>Email address<input type="email" placeholder="Available soon" disabled></label>
+              <label>Phone number<input type="tel" placeholder="Available soon" disabled></label>
+            </div>
+          </section>
+
+          <section class="checkout-step" aria-labelledby="delivery-heading">
+            <h2 id="delivery-heading"><span>II</span> DELIVERY</h2>
+            <div class="checkout-fields">
+              <label>Address<input type="text" placeholder="Available soon" disabled></label>
+              <label>City<input type="text" placeholder="Available soon" disabled></label>
+              <label>Postal code<input type="text" placeholder="Available soon" disabled></label>
+            </div>
+          </section>
+
+          <section class="checkout-step checkout-payment" aria-labelledby="payment-heading">
+            <h2 id="payment-heading"><span>III</span> PAYMENT</h2>
+            <p>Secure payment options will be added after a payment provider is configured.</p>
+          </section>
+
+          <button class="checkout-submit" type="button" disabled>PLACE ORDER · COMING SOON</button>
+          <a class="checkout-back" href="modacious.html#collection">CONTINUE SHOPPING</a>
+        </section>
+
+        <aside class="checkout-summary" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">ORDER SUMMARY</h2>
+          <div class="checkout-items" id="checkout-items"></div>
+          <dl class="checkout-totals">
+            <div><dt>Subtotal</dt><dd id="checkout-subtotal"></dd></div>
+            <div><dt>Delivery</dt><dd>Not calculated</dd></div>
+            <div class="checkout-total"><dt>Total</dt><dd>Not available in preview</dd></div>
+          </dl>
+          <p class="checkout-summary-note">All displayed prices are in INR.</p>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>
