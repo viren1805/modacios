@@ -2,20 +2,22 @@
 
 A clothing-brand storefront with an admin page and a small shared product API.
 
-## Deploy to Netlify
+## Deploy to GitHub and Vercel
 
-The local Node server does not run on Netlify. The Netlify deployment serves the
-static pages and uses Supabase for the shared product database and admin access.
-The checkout page remains a preview and does not take orders or payments.
+GitHub stores the source; Vercel builds and hosts the site. The deployment
+serves the static pages and runs the product API as a Vercel Function. Supabase
+provides the shared product database and admin access. The checkout page
+remains a preview and does not take orders or payments.
 
 1. In Supabase, open the SQL Editor and run [`supabase/schema.sql`](supabase/schema.sql)
    to create the product table and copy the current catalog into it.
-2. Push this project to a Git provider, then create a Netlify site from that
-   repository. Netlify reads [`netlify.toml`](netlify.toml); no build command is
-   needed.
-3. In Netlify site environment variables, add `SUPABASE_URL` (the base Project
-   URL) and `SUPABASE_SECRET_KEY` (the server-side secret key). Make it
-   available to Netlify Functions. Never put the secret key in
+2. Push the project to a GitHub repository, then import that repository into
+   Vercel. Use the `Other` framework preset, leave the build command empty, and
+   use `.` as the output directory. [`vercel.json`](vercel.json) routes `/` to
+   the storefront page; the API function is in [`api/`](api).
+3. In Vercel project settings, add `SUPABASE_URL` (the base Project URL) and
+   `SUPABASE_SECRET_KEY` (the server-side secret key) as environment variables
+   for the environments you deploy. Never put the secret key in
    `js/supabase-config.js` or any browser-visible file. Legacy
    `SUPABASE_SERVICE_ROLE_KEY` values are also accepted.
 4. Deploy the site, then create an account on its `account.html` page. After
@@ -31,9 +33,9 @@ The checkout page remains a preview and does not take orders or payments.
 
    Sign out and back in on `admin.html` so the account receives its updated
    authorization.
-5. In Supabase Auth URL settings, add your Netlify site URL and its
+5. In Supabase Auth URL settings, add your Vercel site URL and its
    `account.html` URL to the allowed redirect URLs. Set the production site URL
-   to your HTTPS Netlify domain.
+   to your HTTPS Vercel domain.
 
 The storefront reads products from the Supabase `products` table. Product
 changes made by an authorized admin are saved there and appear on the site.

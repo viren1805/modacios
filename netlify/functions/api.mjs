@@ -304,7 +304,7 @@ export async function handler(event) {
   } catch (error) {
     const statusCode = Number.isInteger(error.statusCode) ? error.statusCode : 500;
     if (statusCode >= 500) {
-      console.error("Netlify API request failed.", error);
+      console.error("Product API request failed.", error);
     }
     return jsonResponse(statusCode, {
       error:
