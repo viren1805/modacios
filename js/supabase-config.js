@@ -1,4 +1,4 @@
 window.ModaciosSupabaseConfig = {
-  projectUrl: "https://gspdwibkoelhnaysdjin.supabase.co",
-  publishableKey: "sb_publishable_NdraaPnvSy3p8Yq_sS2qTQ_DMIG3FXr",
+  projectUrl: "https://xvwmdmeblwtnyoarsoev.supabase.co",
+  publishableKey: "sb_publishable_nuGA_LybfUGUaa6qOM6zkg_L5abRSUO",
 };
