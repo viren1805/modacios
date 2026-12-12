@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import handler from "../api/[...path].mjs";
+import productApi from "../api/index.mjs";
 
 const originalFetch = globalThis.fetch;
 const originalUrl = process.env.SUPABASE_URL;
@@ -20,7 +20,7 @@ afterEach(() => {
   }
 });
 
-test("forwards Vercel product API requests to the shared handler", async () => {
+test("forwards rewritten Vercel product API requests to the shared handler", async () => {
   process.env.SUPABASE_URL = "https://example.supabase.co";
   process.env.SUPABASE_SECRET_KEY = "server-only-key";
   globalThis.fetch = async () =>
@@ -29,28 +29,11 @@ test("forwards Vercel product API requests to the shared handler", async () => {
       headers: { "Content-Type": "application/json" },
     });
 
-  const headers = {};
-  const result = {
-    statusCode: 0,
-    body: undefined,
-    setHeader(name, value) {
-      headers[name.toLowerCase()] = value;
-    },
-    end(body) {
-      this.body = body;
-    },
-  };
-
-  await handler(
-    {
-      method: "GET",
-      url: "/api/products",
-      headers: { host: "modacios.vercel.app" },
-    },
-    result,
+  const response = await productApi.fetch(
+    new Request("https://modacios.vercel.app/api?path=products"),
   );
 
-  assert.equal(result.statusCode, 200);
-  assert.equal(headers["content-type"], "application/json; charset=utf-8");
-  assert.deepEqual(JSON.parse(result.body), []);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("content-type"), "application/json; charset=utf-8");
+  assert.deepEqual(await response.json(), []);
 });

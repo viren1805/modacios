@@ -84,7 +84,7 @@
       throw new Error(
         isLocalServer
           ? "Could not connect to the product server. Start it with npm start and reload this page."
-          : "Could not connect to the product API. Check the Netlify function and Supabase configuration.",
+          : "Could not connect to the product API. Check the API function and Supabase configuration.",
         { cause: error },
       );
     }

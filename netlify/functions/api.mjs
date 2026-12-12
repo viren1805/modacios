@@ -18,7 +18,7 @@ function getConfig() {
     process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!projectUrl || !serviceKey) {
     const error = new Error(
-      "The product API is not configured. Add SUPABASE_URL and SUPABASE_SECRET_KEY in Netlify.",
+      "The product API is not configured. Add SUPABASE_URL and SUPABASE_SECRET_KEY to the hosting provider's environment variables.",
     );
     error.statusCode = 503;
     throw error;
